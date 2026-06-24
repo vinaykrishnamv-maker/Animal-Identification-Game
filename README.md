@@ -1,60 +1,65 @@
-# Animal-Identification-Game
-Python mini project for animal identification using images and buttons.
-# Animal Identification Game
+from tkinter import *
+from PIL import Image, ImageTk
+import random
 
-## Introduction
-Animal Identification Game is a simple Python GUI application that displays an animal image and asks the user to identify it by clicking the correct button.
+animals = [
+    ("Lion", "images/lion.jpg"),
+    ("Tiger", "images/tiger.jpg"),
+    ("Elephant", "images/elephant.jpg"),
+    ("Monkey", "images/monkey.jpg")
+]
 
-## Objectives
-- Learn Python GUI programming.
-- Understand image handling in Python.
-- Implement button events.
-- Maintain and display scores.
+score = 0
 
-## Features
-- Displays animal images.
-- Multiple-choice buttons.
-- Score tracking.
-- User-friendly interface.
+def show_animal():
+    global current_animal
 
-## Technologies Used
-- Python
-- Tkinter
-- Pillow Library
+    current_animal = random.choice(animals)
 
-## Project Structure
+    img = Image.open(current_animal[1])
+    img = img.resize((250, 250))
 
-Animal-Identification-Game
-│
-├── main.py
-├── README.md
-├── requirements.txt
-├── documentation.pdf
-└── images
+    photo = ImageTk.PhotoImage(img)
 
-## How to Run
+    image_label.config(image=photo)
+    image_label.image = photo
 
-1. Install Python.
-2. Install Pillow:
+def check_answer(answer):
+    global score
 
-pip install pillow
+    if answer == current_animal[0]:
+        score += 1
+        result_label.config(text="Correct!")
+    else:
+        result_label.config(text="Wrong!")
 
-3. Run the program:
+    score_label.config(text="Score: " + str(score))
+    show_animal()
 
-python main.py
+root = Tk()
+root.title("Animal Identification Game")
 
-## Concepts Used
-- Images
-- Buttons
-- Event Handling
-- Variables
-- Scoring
+image_label = Label(root)
+image_label.pack(pady=10)
 
-## Future Enhancements
-- Add timer.
-- Add more animals.
-- Add sound effects.
-- Add difficulty levels.
+Button(root, text="Lion",
+       command=lambda: check_answer("Lion")).pack()
 
-## Conclusion
-This project demonstrates the use of Python Tkinter for creating interactive GUI applications with image processing and score management.
+Button(root, text="Tiger",
+       command=lambda: check_answer("Tiger")).pack()
+
+Button(root, text="Elephant",
+       command=lambda: check_answer("Elephant")).pack()
+
+Button(root, text="Monkey",
+       command=lambda: check_answer("Monkey")).pack()
+
+result_label = Label(root, text="")
+result_label.pack()
+
+score_label = Label(root, text="Score: 0")
+score_label.pack()
+
+show_animal()
+
+root.mainloop()
